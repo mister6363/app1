@@ -6,24 +6,27 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Diet">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#f6f5f2;--card:#fff;--tx:#1d1d1b;--mut:#77756e;--ln:#e4e1d8;--ac:#b3261e;--p:#2f6fed;--c:#e08a00;--f:#2e9d5b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1f1f1d;--tx:#f0eee8;--mut:#9a978d;--ln:#34332f;--ac:#ff6b60;--p:#7aa5ff;--c:#ffb340;--f:#5fcf8c;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#141413;--card:#1f1f1d;--tx:#f0eee8;--mut:#9a978d;--ln:#34332f;--ac:#ff6b60;--p:#7aa5ff;--c:#ffb340;--f:#5fcf8c;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
-.dt{position:relative;flex:1;text-align:center;font-size:20px;font-weight:700;line-height:1.2}.dt small{display:block;font-size:12px;font-weight:400;color:var(--mut)}.dt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.dt{position:relative;flex:1;text-align:center;font-size:22px;font-weight:700;line-height:1.2}.dt small{display:block;font-size:12px;font-weight:400;color:var(--mut)}.dt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0}
 #app{max-width:560px;margin:auto;padding:12px 12px 90px}
-h2{font-size:18px;margin:18px 0 8px}
+h2{font-size:22px;margin:18px 0 8px}
 .card{background:var(--card);border:0;box-shadow:0 1px 2px rgba(0,0,0,.08);border-radius:18px;padding:14px 16px;margin:12px 0}
 .mut{color:var(--mut);font-size:13px}
 .row,.mh,.it,.bl,.pr{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.mh{margin:4px 0}.it{padding:10px 0;border-top:1px solid var(--ln);font-size:15px}
+.mh{margin:4px 0}.mh>b{font-size:17px}.it{padding:10px 0;border-top:1px solid var(--ln);font-size:15px}
 .it span:first-child{flex:1}
 .big{font-size:30px;font-weight:700}.big small{font-size:14px;font-weight:400;color:var(--mut)}
 .bl{font-size:13px;margin-top:10px}.bar{height:8px;background:var(--ln);border-radius:4px;overflow:hidden;margin-top:3px}
-.bar i{display:block;height:100%}.p{background:var(--p)}.c{background:var(--c)}.f{background:var(--f)}
+.bar i{display:block;height:100%}.bar i.u{background:var(--mut)}.bar i.g{background:var(--f)}.bar i.o{background:var(--ac)}.p{background:var(--p)}.c{background:var(--c)}.f{background:var(--f)}
 .seg{display:flex;gap:6px;margin:10px 0}
 button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;min-height:42px}
 .seg button{flex:1}.seg button.on,.pri{background:var(--ac);border-color:var(--ac);color:#fff}
@@ -33,7 +36,7 @@ textarea{height:120px;font-size:12px}
 .pr input{width:64px;text-align:center;padding:6px}.pr span:first-child{flex:1}
 .pr{margin:5px 0}.hd{font-size:12px;color:var(--mut)}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--ln);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:6px}
-nav button{flex:1;border:0;background:none}nav button.on{color:var(--ac);font-weight:700}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:4px 0;min-height:0;color:var(--mut)}nav button.on{color:var(--ac);font-weight:700}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;align-items:flex-end}
 #modal.on{display:flex}
 .sheet{background:var(--bg);width:100%;max-width:560px;margin:auto;max-height:85%;overflow:auto;border-radius:16px 16px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px))}
@@ -44,8 +47,8 @@ label{font-size:13px;color:var(--mut);display:block;margin-top:8px}.ck{display:f
 .tp{color:var(--p)}.tc{color:var(--c)}.tf{color:var(--f)}
 .chs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
 .ch{cursor:pointer;border:1px solid currentColor;border-radius:10px;padding:5px 4px;text-align:center}
-.ch small{display:block;font-size:11px}.ch b{font-size:14px;color:var(--tx)}.ch.ov b{color:var(--ac)}
-.nums b{display:inline-block;min-width:34px;text-align:right;margin-left:4px;font-size:14px}
+.ch small{display:block;font-size:11px}.ch b{font-size:16px;color:var(--tx)}.ch.ov b{color:var(--ac)}.ch.un{color:var(--mut)}.ch.gd{color:var(--f)}.ch.ov{color:var(--ac)}
+.nums b{display:inline-block;min-width:34px;text-align:right;margin-left:4px;font-size:15px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 .sum{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:14px;align-items:center;border-top:5px solid var(--dc);box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .sum>div{flex:1;min-width:0}.sum .bl{margin-top:5px;font-size:12px}.sum .bar{height:6px}
@@ -58,18 +61,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bk{background:none;border:0;font-size:32px;line-height:1;padding:0 12px;min-height:44px;color:var(--tx)}
 .cl{background:var(--ac);border:0;color:#fff;border-radius:50%;width:36px;height:36px;min-height:0;padding:0;font-size:16px;line-height:1}
 .card.done{opacity:.75;box-shadow:inset 4px 0 0 var(--f),0 1px 2px rgba(0,0,0,.08)}.fold{cursor:pointer}
+.wk{display:flex;justify-content:space-between;margin:8px 0}.wd{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--ln);font-weight:700;color:var(--mut);background:none}
+.wd.g{background:var(--f);border-color:var(--f);color:#fff}.wd.o{background:var(--ac);border-color:var(--ac);color:#fff}.wd.u{border-color:var(--mut);color:var(--tx)}.wd.sel{outline:2px solid var(--tx);outline-offset:2px}.wd.tdy{text-decoration:underline}
 </style></head><body>
 <div id="app"></div><div id="modal" onclick="if(event.target===this){addFor=null;renderModal()}"></div>
-<nav><button data-t="idag" onclick="go('idag')">Idag</button><button data-t="plan" onclick="go('plan')">Plan</button><button data-t="hist" onclick="go('hist')">Historik</button></nav>
+<nav><button data-t="idag" onclick="go('idag')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Idag</button><button data-t="plan" onclick="go('plan')"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Plan</button><button data-t="prog" onclick="go('prog')"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/></svg>Program</button><button data-t="hist" onclick="go('hist')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historik</button></nav>
 <script>
 const T={low:'Låg',med:'Medel',high:'Hög'};
 // Plan enligt fliken "Diet Plan": [namn, protein g, kolhydrater g, tillagt fett g]
 const DEF={
-low:{note:'Vilodag. Cardio: 20 min HIIT fastande eller efter träning, 4 gånger i veckan.',m:[['Måltid 1',55,35,10],['Måltid 2',55,35,10],['Måltid 3',55,35,10],['Måltid 4',55,35,10]]},
-med:{note:'Träningsdag. Intra-shake: 10 g EAA + 25 g kolhydrater.',m:[['Pre-workout',52.5,75,10],['Intra-shake',10,25,0],['Post-workout',52.5,90,0],['Måltid 1',52.5,35,20],['Måltid 2',52.5,35,20]]},
-high:{note:'En träningsdag i veckan (benpass). Intra-shake: 20 g EAA + 50 g kolhydrater. Upp till hälften av kolhydraterna per måltid får vara källor med under 3 g fett per portion (t.ex. frukt och godis). Sista måltiden får vara en fuskmåltid.',m:[['Pre-workout',40,130,0],['Intra-shake',20,50,0],['Post-workout',40,130,0],['Måltid 1',40,130,0],['Måltid 2',40,130,0],['Måltid 3',40,130,0]]}};
+low:{note:'',m:[['Måltid 1',55,35,10],['Måltid 2',55,35,10],['Måltid 3',55,35,10],['Måltid 4',55,35,10]]},
+med:{note:'Träningsdag.',m:[['Pre-workout',52.5,75,10],['Intra-shake',10,25,0],['Post-workout',52.5,90,0],['Måltid 1',52.5,35,20],['Måltid 2',52.5,35,20]]},
+high:{note:'En tung träningsdag i veckan. Upp till hälften av kolhydraterna per måltid får vara källor med under 3 g fett per portion (t.ex. frukt och godis). Sista måltiden får vara en fuskmåltid.',m:[['Pre-workout',40,130,0],['Intra-shake',20,50,0],['Post-workout',40,130,0],['Måltid 1',40,130,0],['Måltid 2',40,130,0],['Måltid 3',40,130,0]]}};
 // Livsmedel per 100 g [namn, protein, kolhydrater, fett, 1 = tillagt fett]. Källa: makrolistan, ungefärliga värden.
-const FP=[['Kycklingbröst (tillagat)',30.7,0,3.6,0],['Äggvita',10.9,0.7,0.2,0],['Helt ägg',12.6,0.8,10,1,'st',50],['Nötfärs 5 % (tillagat)',27.3,0.65,6.5,0],['Nötfärs 12 % (tillagat)',24.7,0.65,15.6,1],['Torsk',17.8,0,0.7,0],['Keso 0 %',10.3,6.7,0.3,0],['Kvarg',10,3.2,0.2,0],['Grekisk yoghurt 0 %',9.5,4,0.2,0],
+const FP=[['Kycklingbröst (tillagat)',30.7,0,3.6,0],['Helt ägg',12.6,0.8,10,1,'st',50],['Äggvita',10.9,0.7,0.2,0],['Nötfärs 5 % (tillagat)',27.3,0.65,6.5,0],['Nötfärs 12 % (tillagat)',24.7,0.65,15.6,1],['Torsk',17.8,0,0.7,0],['Keso 0 %',10.3,6.7,0.3,0],['Kvarg',10,3.2,0.2,0],['Whey isolat',84,2.3,1.2,0],['Grekisk yoghurt 0 %',9.5,4,0.2,0],
 ];
 const FC=[['Havregryn',13,58,6.8,0,'dl',40],['Ris (tillagat)',0,28.7,0.2,0],['Sötpotatis',1.6,20.1,0.1,0],['Potatis',2,18.4,0.1,0],['Ananas',0.5,13.5,0.1,0],['Blåbär',0.7,14.5,0.3,0],['Jordgubbar',0.7,7.7,0.3,0],
 ];
@@ -113,65 +118,125 @@ const DC={low:'#3d7ec9',med:'#d98a1f',high:'#c8372d'};let OPEN={};
 function dtitle(){const s=new Date(date+'T12:00:00').toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'short'}).replace('.','');return s[0].toUpperCase()+s.slice(1)+(date==today()?'<small>Idag</small>':'')}
 function tog(n){const k=date+'|'+n;OPEN[k]=!OPEN[k];render()}
 function fold(n,h){return `<div class="card done fold" data-n="${esc(n)}" onclick="tog(this.dataset.n)"><div class=mh><b>✓ ${esc(n)}</b>${h}</div></div>`}
-function ring(v,tg){const C=2*Math.PI*34,pc=tg?Math.min(1,v/tg):0;return `<svg width=84 height=84 viewBox="0 0 84 84" style="flex:none"><circle cx=42 cy=42 r=34 fill=none stroke-width=8 style="stroke:var(--ln)"/><circle cx=42 cy=42 r=34 fill=none stroke-width=8 stroke-linecap=round stroke-dasharray="${r(C*pc)} ${r(C)}" transform="rotate(-90 42 42)" style="stroke:${v>tg+1?'var(--ac)':'var(--dc)'}"/><text x=42 y=44 text-anchor=middle font-size=17 font-weight=700 style="fill:var(--tx)">${v}</text><text x=42 y=58 text-anchor=middle font-size=10 style="fill:var(--mut)">/ ${tg}</text></svg>`}
-function bar(l,v,tg,cl){const pc=tg?Math.min(100,v/tg*100):100;
- return `<div class=bl><span>${l}</span><span>${r(v)}/${tg} · ${tg-v>=0?'kvar '+r(tg-v):'över '+r(v-tg)}</span></div><div class=bar><i class=${cl} style="width:${pc}%"></i></div>`}
-function nm(p,c,f){return `<span class=nums><b class=tp>${p}</b><b class=tc>${c}</b><b class=tf>${f}</b></span>`}
-function ch(l,v,tg,cl,k){const has=tg!=null;return `<div class="ch ${cl}${has&&v>tg+0.05?' ov':''}"${k?` onclick="openAdd(this.closest('.card').dataset.n,'${k}')"`:''}><small>${l}</small><b>${r(v)}${has?' / '+tg:''} g</b></div>`}
+function ring(v,tg){const C=2*Math.PI*34,pc=tg?Math.min(1,v/tg):0;return `<svg width=84 height=84 viewBox="0 0 84 84" style="flex:none"><circle cx=42 cy=42 r=34 fill=none stroke-width=8 style="stroke:var(--ln)"/><circle cx=42 cy=42 r=34 fill=none stroke-width=8 stroke-linecap=round stroke-dasharray="${r(C*pc)} ${r(C)}" transform="rotate(-90 42 42)" style="stroke:${v>tg+1?'var(--ac)':'var(--dc)'}"/><text x=42 y=44 text-anchor=middle font-size=19 font-weight=700 style="fill:var(--tx)">${v}</text><text x=42 y=58 text-anchor=middle font-size=10 style="fill:var(--mut)">/ ${tg}</text></svg>`}
+function bar(l,v,tg,cl){const pc=tg?Math.min(100,v/tg*100):100,st=tg>0?(v>tg*1.05+.5?'o':v>=tg*.85?'g':'u'):(v>.5?'o':'g');
+ return `<div class=bl><span>${l}</span><span>${r(v)}/${tg} · ${tg-v>=0?'kvar '+r(tg-v):'över '+r(v-tg)}</span></div><div class=bar><i class=${st} style="width:${pc}%"></i></div>`}
+function nm(p,c,f){return `<span class=nums><b class=tp>${p}</b><b class=tc>${c}</b>${f===null?'':`<b class=tf>${f}</b>`}</span>`}
+function ch(l,v,tg,cl,k){const has=tg!=null;return `<div class="ch ${cl}${!has?'':tg>0?(v>tg*1.05+.5?' ov':v>=tg*.85?' gd':' un'):(v>.5?' ov':' gd')}"${k?` onclick="openAdd(this.closest('.card').dataset.n,'${k}')"`:''}><small>${l}</small><b>${r(v)}${has?' / '+tg:''} g</b></div>`}
 function tgl(n,on){const d=mut(),m=planFor(date)[d.type].m.find(x=>x[0]==n);d.log[n]=on&&m?[{n:n,g:0,p:m[1],c:m[2],f:0,af:1}]:[];save();render()}
 function intra(d,n,m){const es=d.log[n]||[],t=tot(es);if(es.length&&!OPEN[date+'|'+n])return fold(n,'<span class=nums><b class=tp>'+r(t.p)+'</b><b class=tc>'+r(t.c)+'</b></span>');
  return `<div class="card${es.length?' done':''}" data-n="${esc(n)}"><div class=mh${es.length?' onclick="tog(this.parentNode.dataset.n)"':''}><b>${es.length?'✓ ':''}${esc(n)}</b>${es.length?'<span class=mut>▴</span>':''}</div><div class=chs style="grid-template-columns:repeat(2,1fr)">${ch('EAA',t.p,m[1],'tp')}${ch('Cyclic Dextrin',t.c,m[2],'tc')}</div><label class=ck style="margin-top:10px;color:var(--tx);font-size:16px"><input type=checkbox style="width:24px;height:24px" ${es.length?'checked':''} data-n="${esc(n)}" onchange="tgl(this.dataset.n,this.checked)"> Klar</label></div>`}
-function meal(d,n,m){if(n=='Intra-shake'&&m)return intra(d,n,m);const es=d.log[n]||[],t=tot(es),done=m&&es.length&&t.p>=m[1]*.97&&t.c>=m[2]*.97&&t.f>=m[3]*.97;if(done&&!OPEN[date+'|'+n])return fold(n,nm(r(t.p),r(t.c),r(t.f)));
- return `<div class="card${done?' done':''}" data-n="${esc(n)}"><div class=mh${done?' onclick="tog(this.parentNode.dataset.n)"':''}><b>${done?'✓ ':''}${esc(n)}</b>${m?(done?'<span class=mut>▴</span>':''):'<span class=mut>Ej i planen</span>'}</div><div class=chs>${ch('Protein',t.p,m&&m[1],'tp','p')}${ch('Kolhydrater',t.c,m&&m[2],'tc','c')}${ch('Fett',t.f,m&&m[3],'tf','f')}</div>`+
+function wstrip(){const m0=mon(date),L=['M','T','O','T','F','L','S'];let h='<div class=wk>';
+ for(let i=0;i<7;i++){const d=addD(m0,i),x=S.days[d],es=x?[].concat(...Object.values(x.log)):[];let c='n';
+  if(es.length){const rt=kc(tot(es))/(kc(pt(x.type,d))||1);c=rt>1.05?'o':rt>=.85?'g':'u'}
+  h+=`<button class="wd ${c}${d==date?' sel':''}${d==today()?' tdy':''}" onclick="date='${d}';render()">${L[i]}</button>`}
+ return h+'</div>'}
+function rec(n,g,st,u){S.recent=[{n,g,st,u},...(S.recent||[]).filter(x=>x.n!=n)].slice(0,12)}
+function recHtml(q){if(q)return '';const rows=(S.recent||[]).map((x,i)=>[x,i,LIST.find(f=>f[0]==x.n)]).filter(([x,i,f])=>f&&(fcat=='a'||catOf(f)==fcat)).slice(0,6);
+ if(!rows.length)return '';
+ return '<div class=mut style="margin:8px 0 2px">Senast använda</div>'+rows.map(([x,i])=>`<button class=fi onclick="addRecent(${i})"><span>${esc(x.n)}</span><b class=mut>${x.st?x.st+' '+(x.u||'st'):r(x.g)+' g'}</b></button>`).join('')+'<div class=mut style="margin:16px 0 2px">Alla livsmedel</div>'}
+function addRecent(i){const x=S.recent[i],f=LIST.find(a=>a[0]==x.n);if(!f)return;const k=x.g/100;rec(x.n,x.g,x.st,x.u);push({n:f[0],g:x.g,st:x.st||0,u:x.u,p:f[1]*k,c:f[2]*k,f:f[3]*k,af:f[4]})}
+function copyY(n){const y=S.days[addD(date,-1)];if(!y||!y.log[n])return;mut().log[n]=JSON.parse(JSON.stringify(y.log[n]));save();render()}
+function meal(d,n,m){if(n=='Intra-shake'&&m)return intra(d,n,m);const es=d.log[n]||[],t=tot(es),yl=(S.days[addD(date,-1)]||{log:{}}).log[n],done=m&&es.length&&t.p>=m[1]*.97&&t.c>=m[2]*.97&&t.f>=m[3]*.97;if(done&&!OPEN[date+'|'+n])return fold(n,nm(r(t.p),r(t.c),r(t.f)));
+ return `<div class="card${done?' done':''}" data-n="${esc(n)}"><div class=mh${done?' onclick="tog(this.parentNode.dataset.n)"':''}><b>${done?'✓ ':''}${esc(n)}</b>${m?(done?'<span class=mut>▴</span>':''):'<span class=mut>Ej i planen</span>'}</div><div class=chs${d.type=='high'?' style="grid-template-columns:repeat(2,1fr)"':''}>${ch('Protein',t.p,m&&m[1],'tp','p')}${ch('Kolhydrater',t.c,m&&m[2],'tc','c')}${d.type=='high'?'':ch('Fett',t.f,m&&m[3],'tf','f')}</div>`+
  es.map((e,i)=>`<div class=it><span>${esc(e.n)}${e.st?' '+e.st+' '+(e.u||'st')+' ('+r(e.g)+' g)':e.g?' '+r(e.g)+' g':''}</span>${nm(r(e.p),r(e.c),r(cf(e)))}<button class=x data-n="${esc(n)}" onclick="del(this.dataset.n,${i})">×</button></div>`).join('')+
- `<div class=mh><span></span><button class=sm data-n="${esc(n)}" onclick="openAdd(this.dataset.n)">+ Lägg till</button></div></div>`}
+ `<div class=mh>${!es.length&&yl&&yl.length?`<button class=sm data-n="${esc(n)}" onclick="copyY(this.dataset.n)">Som igår</button>`:'<span></span>'}<button class=sm data-n="${esc(n)}" onclick="openAdd(this.dataset.n)">+ Lägg till</button></div></div>`}
 function vToday(){const d=dd(),pl=planFor(date)[d.type],g=pt(d.type),names=pl.m.map(x=>x[0]);
  const t=tot([].concat(...Object.values(d.log)));
  let h=warn?'<div class=warn>Lagring är inte tillgänglig i den här webbläsaren. Inget sparas permanent.</div>':'';
+ h+=wstrip();
  h+=`<div class=row><button class=sm onclick="shift(-1)">‹</button><label class=dt>${dtitle()}<input type=date value="${date}" onchange="date=this.value||today();render()"></label><button class=sm onclick="shift(1)">›</button></div>`+(date==today()?'':'<div style="text-align:center"><button class=lnk onclick="date=today();render()">Gå till idag</button></div>');
  h+='<div class="seg days">'+Object.keys(T).map(k=>`<button class="${d.type==k?'on':''}" onclick="setType('${k}')">${T[k]} dag</button>`).join('')+'</div>';
- h+=`<div class="card sum">${ring(kc(t),kc(g))}<div>`+bar('Protein',t.p,g.p,'p')+bar('Kolhydrater',t.c,g.c,'c')+bar('Fett (tillagt)',t.f,g.f,'f')+`</div></div><p class=mut>${esc(DEF[d.type].note)}</p>`;
+ h+=`<div class="card sum">${ring(kc(t),kc(g))}<div>`+bar('Protein',t.p,g.p,'p')+bar('Kolhydrater',t.c,g.c,'c')+(d.type=='high'?'':bar('Fett (tillagt)',t.f,g.f,'f'))+`</div></div>${DEF[d.type].note?`<p class=mut>${esc(DEF[d.type].note)}</p>`:''}`;
  pl.m.forEach(m=>h+=meal(d,m[0],m));
  Object.keys(d.log).filter(k=>!names.includes(k)&&d.log[k].length).forEach(k=>h+=meal(d,k,null));
- h+=wcard();
+ h+=scard(d);
  return '<div style="--dc:'+DC[d.type]+'">'+h+'</div>'}
+const SN=v=>Math.round(parseFloat(String(v).replace(/[\s\u00a0]/g,'').replace(',','.'))||0);
+const sf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const CT=['HIIT','LISS','Annat'];
+const cardioOf=P=>P.cardio||[];
+function cplan(P){const c=cardioOf(P);return {n:c.reduce((a,x)=>a+(x.n||0),0),m:c.reduce((a,x)=>a+(x.n||0)*(x.m||0),0)}}
+function cdesc(P){const c=cardioOf(P);return c.length?c.map(x=>x.n+' × '+x.m+' min '+x.t).join(' · '):'Inget cardio'}
+function dlt(d){return d?` <b style="color:${d>0?'var(--f)':'var(--ac)'}">${d>0?'▲ +'+sf(d):'▼ −'+sf(-d)}</b>`:''}
+function setSteps(v){ensureWk().plan.steps=SN(v);save();render()}
+function addCp(){const P=ensureWk().plan;(P.cardio=P.cardio||[]).push({t:'HIIT',m:20,n:1});save();render()}
+function setCp(i,f,v){ensureWk().plan.cardio[i][f]=f=='t'?v:SN(v);save();render()}
+function delCp(i){ensureWk().plan.cardio.splice(i,1);save();render()}
+function weekAgg(k){let st=0,cn=0,cm=0;for(let i=0;i<7;i++){const x=S.days[addD(k,i)];if(!x)continue;st+=x.steps||0;(x.cardio||[]).forEach(c=>{cn++;cm+=c.m||0})}return {st,cn,cm}}
+let ctype='HIIT';
+function setSt(v){mut().steps=SN(v);save();render()}
+function addCd(){const m=SN($('#cdm').value);if(!(m>0))return;const d=mut();d.cardio=[...(d.cardio||[]),{t:$('#cdt').value,m}];save();render()}
+function delCd(i){mut().cardio.splice(i,1);save();render()}
+function scard(d){const P=planFor(date),goal=P.steps?Math.round(P.steps/7):0,a=weekAgg(mon(date)),cp=cplan(P);
+ return `<div class=card><div class=mh><b>Steg &amp; cardio</b></div><div class=row><input inputmode=numeric placeholder="Steg idag" value="${d.steps||''}" onchange="setSt(this.value)" style="max-width:150px"><span class=mut>${goal?'Mål '+sf(goal)+' per dag':''}</span></div>`+(d.cardio||[]).map((c,i)=>`<div class=it><span>${esc(c.t)} ${c.m} min</span><button class=x onclick="delCd(${i})">×</button></div>`).join('')+`<div class=row style="margin-top:10px"><select id=cdt style="flex:1;width:auto" onchange="ctype=this.value">${CT.map(t=>`<option${t==ctype?' selected':''}>${t}</option>`).join('')}</select><input id=cdm inputmode=numeric placeholder="min" style="width:70px"><button class=sm onclick="addCd()">+ Cardio</button></div><p class=mut style="margin-bottom:0">Veckan: ${sf(a.st)}${P.steps?' / '+sf(P.steps):''} steg · cardio ${a.cn}${cp.n?' / '+cp.n:''} pass · ${a.cm}${cp.m?' / '+cp.m:''} min</p></div>`}
+function hwk(k){const a=weekAgg(k),P=planFor(k),cp=cplan(P);if(!(a.st||a.cn||P.steps||cp.n))return '';return `<div class=mut>Steg ${sf(a.st)}${P.steps?' / '+sf(P.steps):''} · Cardio ${a.cn}${cp.n?' / '+cp.n:''} pass · ${a.cm}${cp.m?' / '+cp.m:''} min</div>`}
 function ensureWk(){const w=S.weeks[pwk]||(S.weeks[pwk]={});if(!w.plan)w.plan=JSON.parse(JSON.stringify(planFor(pwk)));return w}
 function setP(k,i,j,v){ensureWk().plan[k].m[i][j]=num(v);save();render()}
 function pw(n){pwk=addD(pwk,7*n);armed='';render()}
 function dropWk(){const w=S.weeks[pwk];if(w){delete w.plan}save();render()}
-function setW(v){const x=num(v),k=mon(date),w=S.weeks[k]||(S.weeks[k]={});if(x>0)w.w=x;else delete w.w;save();render()}
-function wcard(){const k=mon(date),w=(S.weeks[k]||{}).w,ks=Object.keys(S.weeks).filter(x=>S.weeks[x].w&&x<k).sort(),prev=ks.length?S.weeks[ks[ks.length-1]].w:null;
- return `<div class=card><div class=mh><b>Kroppsvikt</b><span class=mut>${wkLabel(k)}</span></div><div class=row><input id=wt inputmode=decimal placeholder="kg" value="${w==null?'':w}" onchange="setW(this.value)" style="max-width:120px"><span class=mut>${w&&prev!=null?(w-prev>0?'+':'')+r(w-prev)+' kg mot förra vägningen':''}</span></div></div>`}
-function wchart(){const ks=Object.keys(S.weeks).filter(k=>S.weeks[k].w).sort().slice(-12);if(ks.length<2)return '';
- const v=ks.map(k=>S.weeks[k].w),mn=Math.min(...v),mx=Math.max(...v),pd=(mx-mn)||1,W=300,H=90;
- const pts=v.map((x,i)=>[(8+i*(W-16)/(v.length-1)).toFixed(1),(H-12-(x-mn)/pd*(H-28)).toFixed(1)]);
- return `<div class=card><div class=mh><b>Kroppsvikt</b><span class=mut>${r(v[0])} → ${r(v[v.length-1])} kg</span></div><svg viewBox="0 0 ${W} ${H}" width=100% style="display:block"><polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill=none stroke-width=3 stroke-linejoin=round style="stroke:var(--ac)"/>${pts.map(q=>`<circle cx=${q[0]} cy=${q[1]} r=3.5 style="fill:var(--ac)"/>`).join('')}</svg></div>`}
+let wwk=mon(today());
+function ww(n){wwk=addD(wwk,7*n);render()}
+function wprev(k){const ks=Object.keys(S.weeks).filter(x=>S.weeks[x].w&&x<k).sort();return ks.length?S.weeks[ks[ks.length-1]].w:null}
+function setW(v){const x=num(v),w=S.weeks[wwk]||(S.weeks[wwk]={});if(x>0)w.w=x;else delete w.w;save();render()}
+function wcard(){const k=wwk,w=(S.weeks[k]||{}).w,pv=wprev(k);
+ return `<div class=card><div class=mh><b>Kroppsvikt</b></div><div class=row><button class=sm onclick="ww(-1)">‹</button><div class=dt style="font-size:15px">${wkLabel(k)}<small>${k==mon(today())?'Den här veckan':''}</small></div><button class=sm onclick="ww(1)">›</button></div><div class=row style="margin-top:10px"><input id=wt inputmode=decimal placeholder="Vikt i kg" value="${w==null?'':w}" onchange="setW(this.value)" style="max-width:140px"><span class=mut>${w&&pv!=null?(w-pv>0?'+':'')+r(w-pv)+' kg mot förra vägningen':''}</span></div></div>`}
+function wchart(){const ks=Object.keys(S.weeks).filter(k=>S.weeks[k].w).sort().slice(-20);if(ks.length<2)return '';
+ const v=ks.map(k=>S.weeks[k].w),mn=Math.min(...v),mx=Math.max(...v),pd=(mx-mn)||1,W=300,H=110,df=v[v.length-1]-v[0];
+ const pts=v.map((x,i)=>[(10+i*(W-20)/(v.length-1)).toFixed(1),(H-24-(x-mn)/pd*(H-44)).toFixed(1)]);
+ return `<div class=card><div class=mh><b>Kroppsvikt</b><span class=mut>${r(v[0])} → ${r(v[v.length-1])} kg (${df>0?'+':''}${r(df)})</span></div><svg viewBox="0 0 ${W} ${H}" width=100% style="display:block"><polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill=none stroke-width=3 stroke-linejoin=round style="stroke:var(--ac)"/>${pts.map(q=>`<circle cx=${q[0]} cy=${q[1]} r=3.5 style="fill:var(--ac)"/>`).join('')}<text x=10 y=${H-6} font-size=10 style="fill:var(--mut)">${sdate(ks[0])}</text><text x=${W-10} y=${H-6} font-size=10 text-anchor=end style="fill:var(--mut)">${sdate(ks[ks.length-1])}</text></svg></div>`}
 function vPlan(){const P=planFor(pwk),own=!!(S.weeks[pwk]&&S.weeks[pwk].plan),cur=mon(today());
  let h=`<div class=row><button class=sm onclick="pw(-1)">‹</button><div class=dt style="font-size:17px">${wkLabel(pwk)}<small>${pwk==cur?'Den här veckan':pwk>cur?(pwk==addD(cur,7)?'Nästa vecka':'Kommande vecka'):'Tidigare vecka'}${own?' · egen plan':''}</small></div><button class=sm onclick="pw(1)">›</button></div><p class=mut>Mål per måltid i gram. Ändringar gäller från den här veckan och framåt tills du ändrar igen. Fett avser endast tillagt fett.</p>`;
- for(const k in T){const g=pt(k,pwk);h+=`<div class=card><b>${T[k]} dag</b><div class="pr hd"><span></span><span style="width:64px;text-align:center">Prot.</span><span style="width:64px;text-align:center">Kolh.</span><span style="width:64px;text-align:center">Fett</span></div>`;
-  P[k].m.forEach((m,i)=>{h+=`<div class=pr><span>${esc(m[0])}</span>`+[1,2,3].map(j=>`<input type=text inputmode=decimal value="${m[j]}" onchange="setP('${k}',${i},${j},this.value)">`).join('')+'</div>'});
-  h+=`<p class=mut>Summa: P ${r(g.p)} · K ${r(g.c)} · F ${r(g.f)} · ${kc(g)} kcal</p></div>`}
+ for(const k in T){const g=pt(k,pwk);h+=`<div class=card><b>${T[k]} dag</b><div class="pr hd"><span></span><span style="width:64px;text-align:center">Prot.</span><span style="width:64px;text-align:center">Kolh.</span>${k=='high'?'':'<span style="width:64px;text-align:center">Fett</span>'}</div>`;
+  P[k].m.forEach((m,i)=>{h+=`<div class=pr><span>${esc(m[0])}</span>`+(k=='high'?[1,2]:[1,2,3]).map(j=>`<input type=text inputmode=decimal value="${m[j]}" onchange="setP('${k}',${i},${j},this.value)">`).join('')+'</div>'});
+  h+=`<p class=mut>Summa: P ${r(g.p)} · K ${r(g.c)}${k=='high'?'':' · F '+r(g.f)} · ${kc(g)} kcal</p></div>`}
+h+=`<div class=card><b>Steg &amp; cardio</b><label>Steg per vecka<input id=stp inputmode=numeric value="${P.steps||''}" placeholder="t.ex. 70000" onchange="setSteps(this.value)"></label><p class=mut>${P.steps?sf(Math.round(P.steps/7))+' steg per dag, jämnt fördelat över veckan':'Anges per vecka och fördelas jämnt över dagarna.'}</p><div class=mut style="margin-top:12px">Cardio per vecka</div>`+cardioOf(P).map((x,i)=>`<div class=pr><select style="flex:1;width:auto" onchange="setCp(${i},'t',this.value)">${CT.map(t=>`<option${t==x.t?' selected':''}>${t}</option>`).join('')}</select><input inputmode=numeric value="${x.m}" aria-label=minuter onchange="setCp(${i},'m',this.value)"><span class=mut style="flex:none">min ×</span><input inputmode=numeric value="${x.n}" aria-label=antal onchange="setCp(${i},'n',this.value)"><button class=x onclick="delCp(${i})">×</button></div>`).join('')+`<button class=lnk onclick="addCp()">+ Lägg till cardio</button></div>`;
  return h+(own?`<button onclick="dropWk()">Använd föregående veckas plan</button> `:'')+`<button onclick="resetPlan()">${armed=='plan'?'Tryck igen för att bekräfta':'Återställ till ursprunglig plan'}</button>`}
-function resetPlan(){if(armed!='plan'){armed='plan';render();return}armed='';ensureWk().plan=JSON.parse(JSON.stringify(DEF));save();render()}
+function resetPlan(){if(armed!='plan'){armed='plan';render();return}armed='';const w=ensureWk(),n=JSON.parse(JSON.stringify(DEF));if(w.plan.steps)n.steps=w.plan.steps;if(w.plan.cardio)n.cardio=w.plan.cardio;w.plan=n;save();render()}
 function imp(){let o;try{o=JSON.parse($('#bk').value)}catch(e){}
  if(!o||!o.plan||!o.days){armed='bad';render();return}
  if(armed!='imp'){armed='imp';render();return}
  armed='';o.weeks=o.weeks||{};S=o;save();render()}
+let bkOpen=false,cpd=false;
+function copyBk(){const t=$('#bk');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+ const done=()=>{cpd=true;render();setTimeout(()=>{cpd=false;if(tab=='hist')render()},2000)};
+ if(ok)done();else if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(done).catch(()=>{})}
 function vHist(){const ws=new Set();Object.keys(S.days).forEach(d=>ws.add(mon(d)));Object.keys(S.weeks).forEach(k=>{if(S.weeks[k].w)ws.add(k)});
  const wl=[...ws].sort().reverse().slice(0,12);let h='<h2>Historik</h2>'+wchart();
  if(!wl.length)h+='<p class=mut>Inga loggade dagar ännu.</p>';
  wl.forEach(k=>{const days=Object.keys(S.days).filter(d=>mon(d)==k).sort().reverse(),w=(S.weeks[k]||{}).w;let kk=0,pp=0;
   days.forEach(d=>{const t=tot([].concat(...Object.values(S.days[d].log)));kk+=kc(t);pp+=t.p});
-  h+=`<div class=mh style="margin-top:20px"><b>${wkLabel(k)}</b><span class=mut>${w?r(w)+' kg':''}</span></div>`+(days.length?`<div class=mut>Snitt per loggad dag: ${Math.round(kk/days.length)} kcal · ${r(pp/days.length)} g protein</div>`:'');
+  h+=`<div class=mh style="margin-top:20px"><b>${wkLabel(k)}</b><span class=mut>${w?r(w)+' kg'+(wprev(k)!=null?' ('+(w-wprev(k)>0?'+':'')+r(w-wprev(k))+')':''):''}</span></div>`+(days.length?`<div class=mut>Snitt per loggad dag: ${Math.round(kk/days.length)} kcal · ${r(pp/days.length)} g protein</div>`:'')+hwk(k);
   days.forEach(d=>{const x=S.days[d],t=tot([].concat(...Object.values(x.log))),g=pt(x.type,d);
-   h+=`<div class=card data-d="${d}" onclick="date=this.dataset.d;go('idag')"><div class=mh><b>${d}</b><span class=mut>${T[x.type]} dag</span></div><div class=mut>${kc(t)} / ${kc(g)} kcal · Protein ${r(t.p)}/${g.p} · Kolh. ${r(t.c)}/${g.c} · Fett ${r(t.f)}/${g.f}</div></div>`});
+   h+=`<div class=card data-d="${d}" onclick="date=this.dataset.d;go('idag')"><div class=mh><b>${d}</b><span class=mut>${T[x.type]} dag</span></div><div class=mut>${kc(t)} / ${kc(g)} kcal · Protein ${r(t.p)}/${g.p} · Kolh. ${r(t.c)}/${g.c} ${x.type=='high'?'':'· Fett '+r(t.f)+'/'+g.f}</div>${(x.steps||(x.cardio||[]).length)?`<div class=mut>${x.steps?sf(x.steps)+' steg':''}${x.steps&&(x.cardio||[]).length?' · ':''}${(x.cardio||[]).map(c=>c.t+' '+c.m+' min').join(', ')}</div>`:''}</div>`});
   h+=`<button class=lnk data-k="${k}" onclick="pwk=this.dataset.k;go('plan')">Visa veckans plan</button>`});
- return h+`<h2>Säkerhetskopia</h2><p class=mut>All data ligger bara i den här webbläsaren. Kopiera texten nedan och spara den (till exempel i Anteckningar). För att återställa: klistra in texten och tryck Importera.</p><textarea id=bk>${esc(JSON.stringify(S))}</textarea><div class=row style="margin-top:8px"><button onclick="render()">Uppdatera text</button><button onclick="imp()">${armed=='imp'?'Tryck igen för att ersätta allt':armed=='bad'?'Ogiltig text':'Importera'}</button></div>`}
-function render(){$('#app').innerHTML=tab=='idag'?vToday():tab=='plan'?vPlan():vHist();
+ return h+`<div class=row style="margin-top:28px;cursor:pointer" onclick="bkOpen=!bkOpen;render()"><span class=mut>Säkerhetskopia</span><span class=mut>${bkOpen?'▴':'›'}</span></div>`+(bkOpen?`<div class=card><p class=mut>All data ligger bara i den här webbläsaren. Tryck på Kopiera och spara texten, till exempel i Anteckningar. För att återställa: klistra in texten här och tryck Importera.</p><textarea id=bk>${esc(JSON.stringify(S))}</textarea><div class=row style="margin-top:8px"><button onclick="copyBk()">${cpd?'Kopierad ✓':'Kopiera'}</button><button onclick="imp()">${armed=='imp'?'Tryck igen för att ersätta allt':armed=='bad'?'Ogiltig text':'Importera'}</button></div></div>`:'')}
+let progEdit=false;
+function sdate(x){return new Date(x+'T12:00:00').toLocaleDateString('sv-SE',{day:'numeric',month:'short'}).replace('.','')}
+function progSet(){const d=$('#ps').value,n=Math.max(1,Math.min(52,Math.round(num($('#pn').value))));if(!d)return;S.prog={start:mon(d),n};progEdit=false;save();render()}
+function vProg(){const pg=S.prog;
+ if(!pg||progEdit){const st=pg?pg.start:addD(mon(today()),7),n=pg?pg.n:20;
+  return `<h2>Program</h2><p class=mut>Välj startdatum och hur många veckor dietplanen ska vara. Du fyller sedan i varje vecka under Plan, och här ser du hur målen ändras över tid.</p><div class=card><label>Startdatum<input id=ps type=date value="${st}"></label><label>Antal veckor<input id=pn inputmode=numeric value="${n}"></label><p><button class=pri onclick="progSet()">Spara program</button> ${pg?'<button onclick="progEdit=false;render()">Avbryt</button>':''}</p></div>`+wcard()}
+ const T3=['low','med','high'],cur=mon(today()),wk=[];
+ for(let i=0;i<pg.n;i++){const k=addD(pg.start,7*i),P=planFor(k);wk.push({k,i,sig:JSON.stringify([T3.map(t=>P[t].m),P.steps||0,P.cardio||[]]),st:P.steps||0,cd:cdesc(P),v:T3.map(t=>{const g=pt(t,k);return {p:g.p,c:g.c,f:g.f,kc:kc(g)}})})}
+ const bl=[];wk.forEach(w=>{const b=bl[bl.length-1];if(b&&b.sig==w.sig)b.end=w;else bl.push({sig:w.sig,start:w,end:w})});
+ const all=wk.flatMap(w=>w.v.map(x=>x.kc)),mn=Math.min(...all),mx=Math.max(...all),pd=(mx-mn)||1,W=300,H=120;
+ const X=i=>(10+(wk.length>1?i*(W-20)/(wk.length-1):0)).toFixed(1),Y=v=>(H-24-(v-mn)/pd*(H-44)).toFixed(1);
+ const cm=wk.findIndex(w=>w.k==cur);
+ const lines=T3.map((t,j)=>`<polyline points="${wk.map((w,i)=>X(i)+','+Y(w.v[j].kc)).join(' ')}" fill=none stroke-width=2.5 stroke-linejoin=round style="stroke:${DC[t]}"/>`).join('');
+ let h=`<div class=row><h2 style="margin:0">Program</h2><button class=lnk onclick="progEdit=true;render()">Ändra</button></div><p class=mut>${sdate(pg.start)} – ${sdate(addD(pg.start,7*pg.n-1))} · ${pg.n} veckor</p>`;
+ h+=wcard();
+ h+=`<div class=card><div class=mh><b>Kalorier per vecka</b><span class=mut>${mn}–${mx} kcal</span></div><svg viewBox="0 0 ${W} ${H}" width=100% style="display:block">${cm>=0?`<line x1=${X(cm)} x2=${X(cm)} y1=6 y2=${H-24} stroke-dasharray="3 3" style="stroke:var(--mut)"/>`:''}${lines}<text x=10 y=${H-6} font-size=10 style="fill:var(--mut)">V1</text><text x=${W-10} y=${H-6} font-size=10 text-anchor=end style="fill:var(--mut)">V${pg.n}</text></svg><div class=mut style="display:flex;gap:14px;font-size:12px"><span style="color:${DC.low}">● Låg</span><span style="color:${DC.med}">● Medel</span><span style="color:${DC.high}">● Hög</span></div></div>`;
+ h+=`<p class=mut>Per dag: <b class=tp>protein</b> · <b class=tc>kolhydrater</b> · <b class=tf>fett</b>. Tryck på ett block för att ändra veckans plan.</p>`;
+ bl.forEach((b,bi)=>{const pv=bl[bi-1],ws=b.start.i+1,we=b.end.i+1,now=cur>=b.start.k&&cur<=b.end.k;
+  h+=`<div class=card data-k="${b.start.k}" onclick="pwk=this.dataset.k;go('plan')"${now?' style="box-shadow:inset 4px 0 0 var(--ac)"':''}><div class=mh><b>${ws==we?'Vecka '+ws:'Vecka '+ws+'–'+we}</b><span class=mut>${sdate(b.start.k)} – ${sdate(addD(b.end.k,6))}${now?' · nu':''}</span></div>`+
+  T3.map((t,j)=>{const x=b.start.v[j],d=pv?x.kc-pv.start.v[j].kc:0;return `<div class=it><span style="color:${DC[t]};font-weight:700;min-width:48px">${T[t]}</span><span style="flex:1">${x.kc} kcal${d?` <b style="color:${d>0?'var(--f)':'var(--ac)'}">${d>0?'▲ +'+d:'▼ −'+(-d)}</b>`:''}</span>${nm(r(x.p),r(x.c),t=='high'?null:r(x.f))}</div>`}).join('')+`<div class=it><span style="min-width:48px;font-weight:700">Steg</span><span style="flex:1">${b.start.st?sf(b.start.st)+' / vecka · '+sf(Math.round(b.start.st/7))+' / dag':'Inget mål'}${dlt(pv?b.start.st-pv.start.st:0)}</span></div><div class=it><span style="min-width:48px;font-weight:700">Cardio</span><span style="flex:1">${esc(b.start.cd)}${pv&&pv.start.cd!=b.start.cd?' <b class=mut>ändrat</b>':''}</span></div></div>`});
+ return h}
+function render(){$('#app').innerHTML=tab=='idag'?vToday():tab=='plan'?vPlan():tab=='prog'?vProg():vHist();
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab))}
 function openAdd(n,k){addFor=n;sel=null;mode='db';calcOpen=false;fcat=k||'a';lock=!!(k&&k!='a');if(k&&k!='a')cmac=k;LIST=[...S.custom,...F0];renderModal()}
 function filt(){const q=($('#q').value||'').toLowerCase();
- $('#fl').innerHTML=LIST.map((f,i)=>[f,i]).filter(([f])=>f[0].toLowerCase().includes(q)&&(fcat=='a'||catOf(f)==fcat)).sort((a,b)=>fp(a[0])-fp(b[0])).map(([f,i])=>`<button class=fi onclick="sel=LIST[${i}];unit=sel[5]?'st':'g';renderModal()"><span>${esc(f[0])}</span>${(k=>`<b class="t${k}">${f[MI[k]]} g</b>`)(fcat=='a'?catOf(f):fcat)}</button>`).join('')||'<p class=mut>Inga träffar. Använd Nytt eller Manuellt.</p>'}
+ $('#fl').innerHTML=recHtml(q)+LIST.map((f,i)=>[f,i]).filter(([f])=>f[0].toLowerCase().includes(q)&&(fcat=='a'||catOf(f)==fcat)).sort((a,b)=>fp(a[0])-fp(b[0])).map(([f,i])=>`<button class=fi onclick="sel=LIST[${i}];unit=sel[5]?'st':'g';renderModal()"><span>${esc(f[0])}</span>${(k=>`<b class="t${k}">${f[MI[k]]} g</b>`)(fcat=='a'?catOf(f):fcat)}</button>`).join('')||'<p class=mut>Inga träffar. Använd Nytt eller Manuellt.</p>'}
 let cmac='p';const MI={p:1,c:2,f:3},ML={p:'protein',c:'kolhydrater',f:'fett'};
 function remain(k){const d=dd(),m=planFor(date)[d.type].m.find(x=>x[0]==addFor);if(!m)return '';const t=tot(d.log[addFor]||[]);return Math.max(0,r(m[MI[k]]-t[k]))}
 function gramsFor(){const v=num($('#tg').value),pc=sel[MI[cmac]];return pc>0?v/pc*100:null}
@@ -194,7 +259,7 @@ function renderModal(){const m=$('#modal');
  m.innerHTML=`<div class="sheet${lock?' lock':''}"><div class=mhd><button class=bk data-m=db onclick="setMode(this.dataset.m)"${mode=='db'&&!sel?' style="visibility:hidden"':''}>‹</button><b>${esc(addFor)}</b><button class=cl onclick="addFor=null;renderModal()">✕</button></div>${b}</div>`;
  if(mode=='db'&&!sel)filt();else if(mode=='db'){pv();if($('#tg'))calc()}}
 function push(e){const d=mut();(d.log[addFor]=d.log[addFor]||[]).push(e);save();addFor=null;renderModal();render()}
-function addDb(){const v=num($('#g').value),st=unit=='st'&&sel[5],g=st?v*sel[6]:v;if(g<=0)return;const k=g/100;push({n:sel[0],g,st:st?v:0,u:sel[5],p:sel[1]*k,c:sel[2]*k,f:sel[3]*k,af:sel[4]})}
+function addDb(){const v=num($('#g').value),st=unit=='st'&&sel[5],g=st?v*sel[6]:v;if(g<=0)return;const k=g/100;rec(sel[0],g,st?v:0,sel[5]);push({n:sel[0],g,st:st?v:0,u:sel[5],p:sel[1]*k,c:sel[2]*k,f:sel[3]*k,af:sel[4]})}
 function addMan(){push({n:$('#n').value||'Manuellt',g:0,p:num($('#p').value),c:num($('#c').value),f:num($('#f').value),af:1})}
 function addNew(){const n=$('#n').value.trim();if(!n)return;const it=[n,num($('#p').value),num($('#c').value),num($('#f').value),$('#af').checked?1:0,null,null,$('#ct').value];
  S.custom.unshift(it);save();LIST=[...S.custom,...F0];sel=it;unit='g';mode='db';renderModal()}
