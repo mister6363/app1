@@ -40,6 +40,7 @@ nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;al
 #modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;align-items:flex-end}
 #modal.on{display:flex}
 .sheet{background:var(--bg);width:100%;max-width:560px;margin:auto;max-height:85%;overflow:auto;border-radius:16px 16px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px))}
+.fb{display:inline-block;border:1px solid var(--ln);border-radius:12px;padding:10px 14px;background:var(--card);cursor:pointer;font-size:14px}
 .fi{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:13px 2px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 label{font-size:13px;color:var(--mut);display:block;margin-top:8px}.ck{display:flex;gap:8px;align-items:center}.ck input{width:auto}
@@ -144,7 +145,7 @@ function meal(d,n,m){if(n=='Intra-shake'&&m)return intra(d,n,m);const es=d.log[n
 function vToday(){const d=dd(),pl=planFor(date)[d.type],g=pt(d.type),names=pl.m.map(x=>x[0]);
  const t=tot([].concat(...Object.values(d.log)));
  let h=warn?'<div class=warn>Lagring är inte tillgänglig i den här webbläsaren. Inget sparas permanent.</div>':'';
- h+=wstrip();
+ h+=(bkDue()?`<div style="text-align:center;margin:4px 0"><button class=lnk onclick="bkOpen=true;go('hist')">${bkTxt()} · Spara nu</button></div>`:'')+wstrip();
  h+=`<div class=row><button class=sm onclick="shift(-1)">‹</button><label class=dt>${dtitle()}<input type=date value="${date}" onchange="date=this.value||today();render()"></label><button class=sm onclick="shift(1)">›</button></div>`+(date==today()?'':'<div style="text-align:center"><button class=lnk onclick="date=today();render()">Gå till idag</button></div>');
  h+='<div class="seg days">'+Object.keys(T).map(k=>`<button class="${d.type==k?'on':''}" onclick="setType('${k}')">${T[k]} dag</button>`).join('')+'</div>';
  h+=`<div class="card sum">${ring(kc(t),kc(g))}<div>`+bar('Protein',t.p,g.p,'p')+bar('Kolhydrater',t.c,g.c,'c')+(d.type=='high'?'':bar('Fett (tillagt)',t.f,g.f,'f'))+`</div></div>${DEF[d.type].note?`<p class=mut>${esc(DEF[d.type].note)}</p>`:''}`;
@@ -193,16 +194,28 @@ function vPlan(){const P=planFor(pwk),own=!!(S.weeks[pwk]&&S.weeks[pwk].plan),cu
 h+=`<div class=card><b>Steg &amp; cardio</b><label>Steg per vecka<input id=stp inputmode=numeric value="${P.steps||''}" placeholder="t.ex. 70000" onchange="setSteps(this.value)"></label><p class=mut>${P.steps?sf(Math.round(P.steps/7))+' steg per dag, jämnt fördelat över veckan':'Anges per vecka och fördelas jämnt över dagarna.'}</p><div class=mut style="margin-top:12px">Cardio per vecka</div>`+cardioOf(P).map((x,i)=>`<div class=pr><select style="flex:1;width:auto" onchange="setCp(${i},'t',this.value)">${CT.map(t=>`<option${t==x.t?' selected':''}>${t}</option>`).join('')}</select><input inputmode=numeric value="${x.m}" aria-label=minuter onchange="setCp(${i},'m',this.value)"><span class=mut style="flex:none">min ×</span><input inputmode=numeric value="${x.n}" aria-label=antal onchange="setCp(${i},'n',this.value)"><button class=x onclick="delCp(${i})">×</button></div>`).join('')+`<button class=lnk onclick="addCp()">+ Lägg till cardio</button></div>`;
  return h+(own?`<button onclick="dropWk()">Använd föregående veckas plan</button> `:'')+`<button onclick="resetPlan()">${armed=='plan'?'Tryck igen för att bekräfta':'Återställ till ursprunglig plan'}</button>`}
 function resetPlan(){if(armed!='plan'){armed='plan';render();return}armed='';const w=ensureWk(),n=JSON.parse(JSON.stringify(DEF));if(w.plan.steps)n.steps=w.plan.steps;if(w.plan.cardio)n.cardio=w.plan.cardio;w.plan=n;save();render()}
-function imp(){let o;try{o=JSON.parse($('#bk').value)}catch(e){}
- if(!o||!o.plan||!o.days){armed='bad';render();return}
- if(armed!='imp'){armed='imp';render();return}
- armed='';o.weeks=o.weeks||{};S=o;save();render()}
-let bkOpen=false,cpd=false;
-function copyBk(){const t=$('#bk');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}
- const done=()=>{cpd=true;render();setTimeout(()=>{cpd=false;if(tab=='hist')render()},2000)};
- if(ok)done();else if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(done).catch(()=>{})}
+let pend=null,bkMsg='';
+function stageImport(txt,name){let o;try{o=JSON.parse(txt)}catch(e){}
+ if(!o||typeof o!='object'||!o.plan||!o.days){pend=null;bkMsg='Ogiltig fil eller text. Inget har ändrats.';render();return}
+ pend=o;bkMsg=name+': '+Object.keys(o.days).length+' loggade dagar och '+Object.keys(o.weeks||{}).length+' veckor. Det som finns i appen nu ersätts.';render()}
+function doImport(){if(!pend)return;pend.weeks=pend.weeks||{};S=pend;pend=null;bkMsg='Återställt ✓';save();render()}
+function impText(){stageImport($('#bkin').value,'Inklistrad text')}
+function impFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>stageImport(String(rd.result),f.name);rd.readAsText(f)}
+function bkAge(){if(!S.lastBk)return null;return Math.round((new Date(today()+'T12:00:00')-new Date(S.lastBk+'T12:00:00'))/864e5)}
+function bkDue(){if(!Object.keys(S.days||{}).length)return false;const a=bkAge();return a===null||a>=7}
+function bkTxt(){const a=bkAge();return a===null?'Ingen säkerhetskopia sparad ännu':'Senaste säkerhetskopia: '+(a<=0?'idag':a+' dagar sedan')}
+async function saveBk(){const prev=S.lastBk;S.lastBk=today();const txt=JSON.stringify(S),name='dietapp-backup-'+today()+'.json';
+ try{const f=new File([txt],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});save();bkMsg='Säkerhetskopia sparad ✓';render();return}}
+ catch(e){if(e&&e.name=='AbortError'){S.lastBk=prev;render();return}}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();save();bkMsg='Filen '+name+' laddades ned ✓'}catch(e){S.lastBk=prev;bkMsg='Det gick inte att spara filen. Prova Kopiera.'}
+ render()}
+let bkOpen=false;
+function copyBk(){const txt=(S.lastBk=today(),JSON.stringify(S));const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity=0;document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,txt.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();
+ const done=()=>{save();bkMsg='Kopierad ✓ Klistra in den i Anteckningar.';render()};
+ if(ok)done();else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done).catch(()=>{bkMsg='Det gick inte att kopiera.';render()});else{bkMsg='Det gick inte att kopiera.';render()}}
 function vHist(){const ws=new Set();Object.keys(S.days).forEach(d=>ws.add(mon(d)));Object.keys(S.weeks).forEach(k=>{if(S.weeks[k].w)ws.add(k)});
- const wl=[...ws].sort().reverse().slice(0,12);let h='<h2>Historik</h2>'+wchart();
+ const wl=[...ws].sort().reverse().slice(0,12);let h='<h2>Historik</h2>'+(bkDue()?`<div class=card style="box-shadow:inset 4px 0 0 var(--ac)"><b>${bkTxt()}</b><p class=mut style="margin:4px 0 10px">Spara en kopia så att du inte förlorar din logg.</p><button class="sm pri" onclick="saveBk()">Spara som fil</button></div>`:'')+wchart();
  if(!wl.length)h+='<p class=mut>Inga loggade dagar ännu.</p>';
  wl.forEach(k=>{const days=Object.keys(S.days).filter(d=>mon(d)==k).sort().reverse(),w=(S.weeks[k]||{}).w;let kk=0,pp=0;
   days.forEach(d=>{const t=tot([].concat(...Object.values(S.days[d].log)));kk+=kc(t);pp+=t.p});
@@ -210,7 +223,7 @@ function vHist(){const ws=new Set();Object.keys(S.days).forEach(d=>ws.add(mon(d)
   days.forEach(d=>{const x=S.days[d],t=tot([].concat(...Object.values(x.log))),g=pt(x.type,d);
    h+=`<div class=card data-d="${d}" onclick="date=this.dataset.d;go('idag')"><div class=mh><b>${d}</b><span class=mut>${T[x.type]} dag</span></div><div class=mut>${kc(t)} / ${kc(g)} kcal · Protein ${r(t.p)}/${g.p} · Kolh. ${r(t.c)}/${g.c} ${x.type=='high'?'':'· Fett '+r(t.f)+'/'+g.f}</div>${(x.steps||(x.cardio||[]).length)?`<div class=mut>${x.steps?sf(x.steps)+' steg':''}${x.steps&&(x.cardio||[]).length?' · ':''}${(x.cardio||[]).map(c=>c.t+' '+c.m+' min').join(', ')}</div>`:''}</div>`});
   h+=`<button class=lnk data-k="${k}" onclick="pwk=this.dataset.k;go('plan')">Visa veckans plan</button>`});
- return h+`<div class=row style="margin-top:28px;cursor:pointer" onclick="bkOpen=!bkOpen;render()"><span class=mut>Säkerhetskopia</span><span class=mut>${bkOpen?'▴':'›'}</span></div>`+(bkOpen?`<div class=card><p class=mut>All data ligger bara i den här webbläsaren. Tryck på Kopiera och spara texten, till exempel i Anteckningar. För att återställa: klistra in texten här och tryck Importera.</p><textarea id=bk>${esc(JSON.stringify(S))}</textarea><div class=row style="margin-top:8px"><button onclick="copyBk()">${cpd?'Kopierad ✓':'Kopiera'}</button><button onclick="imp()">${armed=='imp'?'Tryck igen för att ersätta allt':armed=='bad'?'Ogiltig text':'Importera'}</button></div></div>`:'')}
+ return h+`<div class=row style="margin-top:28px;cursor:pointer" onclick="bkOpen=!bkOpen;render()"><span class=mut>Säkerhetskopia · ${bkTxt()}</span><span class=mut>${bkOpen?'▴':'›'}</span></div>`+(bkOpen?`<div class=card><p class=mut>All data ligger bara i den här webbläsaren. Spara en fil till Filer eller iCloud Drive, så finns den kvar även om webbläsarens data rensas eller du byter telefon.</p><div class=row><button class=pri onclick="saveBk()">Spara som fil</button><button onclick="copyBk()">Kopiera text</button></div><div class=mut style="margin-top:16px">Återställ</div><div class=row style="margin-top:6px"><label class=fb>Välj fil<input type=file accept=".json,application/json,text/plain" style="display:none" onchange="impFile(this)"></label></div><textarea id=bkin placeholder="eller klistra in text här" style="height:70px;margin-top:10px"></textarea><button class=sm style="margin-top:8px" onclick="impText()">Läs in text</button>${pend?`<div class=card style="box-shadow:inset 4px 0 0 var(--ac);margin-bottom:0"><p style="margin-top:0">${esc(bkMsg)}</p><div class=row><button class=pri onclick="doImport()">Ersätt allt</button><button onclick="pend=null;bkMsg='';render()">Avbryt</button></div></div>`:(bkMsg?`<p class=mut>${esc(bkMsg)}</p>`:'')}</div>`:'')}
 let progEdit=false;
 function sdate(x){return new Date(x+'T12:00:00').toLocaleDateString('sv-SE',{day:'numeric',month:'short'}).replace('.','')}
 function progSet(){const d=$('#ps').value,n=Math.max(1,Math.min(52,Math.round(num($('#pn').value))));if(!d)return;S.prog={start:mon(d),n};progEdit=false;save();render()}
@@ -265,4 +278,3 @@ function addNew(){const n=$('#n').value.trim();if(!n)return;const it=[n,num($('#
  S.custom.unshift(it);save();LIST=[...S.custom,...F0];sel=it;unit='g';mode='db';renderModal()}
 load();render();
 </script></body></html>
-
